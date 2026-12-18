@@ -63,7 +63,7 @@ Do not `save_project` onto a team the operator did not confirm. Do not add a loc
 
 ### Demo reset
 
-For any reset request, run `npm run demo:reset` first. It resets everything it knows about — there is no 101-only, 201-only, or 301-only reset. The `reset-demo-state` skill handles only its reported MCP/discovery leftovers. When a demo beat creates a new leftover, update its session event record and `scripts/demo-reset.ts` in the same change.
+For any reset request, run `cd ledgerly && npm run demo:reset` first. The workspace root is not supported: it has no `package.json`, and the script must run from `ledgerly/`. It resets everything it knows about — there is no 101-only, 201-only, or 301-only reset. The `reset-demo-state` skill handles only its reported MCP/discovery leftovers. When a demo beat creates a new leftover, update its session event record and `scripts/demo-reset.ts` in the same change.
 
 ### Tests
 
@@ -117,9 +117,10 @@ Incomplete on purpose:
 | `.cursor/skills/present-runbooks/` | Open the native Runbooks canvas with numbered steps for a 101, 201, 301, or 401 walkthrough |
 | `.cursor/skills/choose-cursor-workflow/` | Walk the 101, 201, 301, or 401 track: modes, models, rules, skills, and finishing one task with an agent |
 | `.cursor/skills/stage-linear/` | Reconcile Fieldnote issues on the operator-confirmed Linear project. Public and private teams and projects are both valid. |
+| `.cursor/skills/stage-jira/` | Populate an operator-confirmed Jira Kanban board with the fourteen Fieldnote demo issues (`disable-model-invocation: true`). |
 | `plugins/standard-bug-fix/skills/standard-bug-fix/` | `/standard-bug-fix` — pull one Fieldnote Linear issue and fix only that bug |
 | `.cursor/skills/dispatch-subagents/` | Parallel Task launches |
 | `.cursor/skills/hand-to-cloud-agent/` | Cloud `/goal`, `/autopilot`, and `/orchestrate` |
 | `.cursor/skills/write-prisma-query/` | Invoice, dispute, and customer lookups against SQLite — not an MCP |
 | `.cursor/mcp.json` | Empty project MCP map. 101 and 201 use Linear (user MCP or `plugins/standard-bug-fix`). |
-| `plugins/standard-bug-fix/` | 201-track disk plugin: `/standard-bug-fix` skill, Linear writeback rule, Linear MCP. |
+| `plugins/standard-bug-fix/` | 201-track plugin, installed from GitHub via the repo-root `.cursor-plugin/marketplace.json`: `/standard-bug-fix` skill, Linear writeback rule, Linear MCP. |

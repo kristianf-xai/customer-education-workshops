@@ -251,7 +251,7 @@ describe("runbook catalog", () => {
       "mcp-allowlist",
       "start-issue-agent",
       "ask-linear-bug",
-      "add-local-plugin",
+      "add-github-plugin",
       "check-plugin",
       "standard-bug-fix",
       "open-new-agent",
@@ -362,14 +362,14 @@ describe("runbook catalog", () => {
       "Review the tool calls to the Linear MCP server.",
     );
     expect(beat("ask-linear-bug")?.example).toBe("List the open issues from our issue tracker.");
-    expect(beat("add-local-plugin")?.promptType).toBe("none");
-    expect(beat("add-local-plugin")?.example).toBeUndefined();
-    expect(beat("add-local-plugin")?.title).toBe("Add the plugin.");
-    expect(beat("add-local-plugin")?.say).toBe(
+    expect(beat("add-github-plugin")?.promptType).toBe("none");
+    expect(beat("add-github-plugin")?.example).toBeUndefined();
+    expect(beat("add-github-plugin")?.title).toBe("Add the plugin.");
+    expect(beat("add-github-plugin")?.say).toBe(
       "My teammate on another application let me know that they just created a plugin for standardizing and documenting bug fixes on our issue tracker.",
     );
-    expect(beat("add-local-plugin")?.detail).toBe(
-      "Go to Customize > Plugins > Add > From Local Repository.\nFind the plugins/standard-bug-fix file directory and add it.",
+    expect(beat("add-github-plugin")?.detail).toBe(
+      "Go to Customize > Plugins > Add > From GitHub.\nEnter https://github.com/xai-org/customer-education-workshops and add the standard-bug-fix plugin.",
     );
     expect(beat("check-plugin")?.promptType).toBe("none");
     expect(beat("check-plugin")?.example).toBeUndefined();
@@ -489,16 +489,23 @@ describe("runbook catalog", () => {
       "scale-review",
       "share-ownership"
     ]);
-    expect(RUNBOOK_SECTIONS_301.map((section) => section.beats.length)).toEqual([11, 12, 5, 7]);
+    expect(RUNBOOK_SECTIONS_301.map((section) => section.beats.length)).toEqual([12, 12, 5, 7]);
     expect(RUNBOOK_SECTIONS_301.flatMap((section) => section.beats.map((entry) => entry.id))).toEqual(
       beats301.map((entry) => entry.id),
     );
     expect(runbookBeatSequence("301")).toBe(
-      "Plan the command center on a Cloud Agent. \u2192 Get the issues for the collections command center from the issue tracker. \u2192 Plan the collections command center in a separate agent. \u2192 Start a keyboard walkthrough for the accessibility audit in a new agent. \u2192 Show the problem by hand. \u2192 Build a subagent to help automate the manual process. \u2192 Start a new agent to audit accessibility. \u2192 Show /multitask for small coordinated jobs. \u2192 Review the subagents. \u2192 Check the output of the subagents. \u2192 Fallback: reference repo issues \u2192 Start a new Project. \u2192 Stage the Project. \u2192 Use Projects to assign tasks to agents. \u2192 Start a new agent. \u2192 Start a plan to fix the walkthrough failures on a separate worktree. \u2192 Review the plan. \u2192 Build the plan. \u2192 Use Cloud Agents to build the plan if you do not have Projects. \u2192 Ask a side question while the coordinator remediates the findings. \u2192 Ask what the first subagent is remediating. \u2192 Consolidate and open a reviewable PR. \u2192 Keep track of the Project. \u2192 Start a new agent. \u2192 Run the change reviewer subagent before you conduct manual review. \u2192 Identify any changes requiring closer inspection. \u2192 Review the high-risk changes. \u2192 Run Bugbot. \u2192 Start a new agent. \u2192 Identify the most reliable fix for each review finding. \u2192 Create an Automation. \u2192 Trigger the PR Automation. \u2192 Return to the collections command center plan. \u2192 Instead, open the command center planning agent from the Cloud Agents list. \u2192 Check other PRs for files and comments that conflict with the next project.",
+      "Stage the Linear team with a project and issues. \u2192 Plan the command center on a Cloud Agent. \u2192 Get the issues for the collections command center from the issue tracker. \u2192 Plan the collections command center in a separate agent. \u2192 Start a keyboard walkthrough for the accessibility audit in a new agent. \u2192 Show the problem by hand. \u2192 Build a subagent to help automate the manual process. \u2192 Start a new agent to audit accessibility. \u2192 Show /multitask for small coordinated jobs. \u2192 Review the subagents. \u2192 Check the output of the subagents. \u2192 Fallback: reference repo issues \u2192 Start a new Project. \u2192 Stage the Project. \u2192 Use Projects to assign tasks to agents. \u2192 Start a new agent. \u2192 Start a plan to fix the walkthrough failures on a separate worktree. \u2192 Review the plan. \u2192 Build the plan. \u2192 Use Cloud Agents to build the plan if you do not have Projects. \u2192 Ask a side question while the coordinator remediates the findings. \u2192 Ask what the first subagent is remediating. \u2192 Consolidate and open a reviewable PR. \u2192 Keep track of the Project. \u2192 Start a new agent. \u2192 Run the change reviewer subagent before you conduct manual review. \u2192 Identify any changes requiring closer inspection. \u2192 Review the high-risk changes. \u2192 Run Bugbot. \u2192 Start a new agent. \u2192 Identify the most reliable fix for each review finding. \u2192 Create an Automation. \u2192 Trigger the PR Automation. \u2192 Return to the collections command center plan. \u2192 Instead, open the command center planning agent from the Cloud Agents list. \u2192 Check other PRs for files and comments that conflict with the next project.",
     );
 
     // Say, Do, and Prompt are copied from the Outline. Optional tags are on optional.feature, not in the prompt.
     expect(beats301.map(({ id, title, promptType, detail, example, optional, say, after }) => ({ id, title, promptType, detail, example, optional, say, after }))).toEqual([
+  {
+    "id": "stage-linear",
+    "title": "Stage the Linear team with a project and issues.",
+    "promptType": "adaptable",
+    "detail": "Sign into Linear and open your private team.",
+    "example": "/stage-linear {{ link to private team }}"
+  },
   {
     "id": "optional-cloud-command-center",
     "title": "Plan the command center on a Cloud Agent.",
@@ -796,7 +803,7 @@ describe("runbook catalog", () => {
   }
 ]);
 
-    expect(beats301).toHaveLength(35);
+    expect(beats301).toHaveLength(36);
     expect(beats301.every((entry) => entry.promptType !== undefined)).toBe(true);
     expect(
       beats301.filter((entry) => entry.promptType === "none").every((entry) => entry.example === undefined),

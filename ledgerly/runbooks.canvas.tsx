@@ -592,7 +592,7 @@ const TRACKS: Track[] = [
             ]
           },
           {
-            "id": "add-local-plugin",
+            "id": "add-github-plugin",
             "title": "Add the plugin.",
             "blocks": [
               {
@@ -602,8 +602,8 @@ const TRACKS: Track[] = [
               {
                 "kind": "steps",
                 "lines": [
-                  "Go to Customize > Plugins > Add > From Local Repository.",
-                  "Find the plugins/standard-bug-fix file directory and add it."
+                  "Go to Customize > Plugins > Add > From GitHub.",
+                  "Enter https://github.com/xai-org/customer-education-workshops and add the standard-bug-fix plugin."
                 ]
               }
             ]
@@ -781,6 +781,23 @@ const TRACKS: Track[] = [
         "id": "orchestrate-agents",
         "title": "How do you orchestrate agents?",
         "beats": [
+          {
+            "id": "stage-linear",
+            "title": "Stage the Linear team with a project and issues.",
+            "blocks": [
+              {
+                "kind": "steps",
+                "lines": [
+                  "Sign into Linear and open your private team."
+                ]
+              },
+              {
+                "kind": "prompt",
+                "text": "/stage-linear {{ link to private team }}",
+                "label": "Paste in Grok Build"
+              }
+            ]
+          },
           {
             "id": "optional-cloud-command-center",
             "title": "Plan the command center on a Cloud Agent.",

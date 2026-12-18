@@ -65,7 +65,7 @@ try {
 | `choose-cursor-workflow` skill | required | `.cursor/skills/choose-cursor-workflow/SKILL.md` exists |
 | `start-ledgerly` skill | required | `.cursor/skills/start-ledgerly/SKILL.md` exists |
 | Figma MCP | not required | omit from 101 required list; list under **Skipped** |
-| Disk plugin | not required | omit from 101 required list; list under **Skipped** |
+| Standard bug fix plugin | not required | omit from 101 required list; list under **Skipped** |
 
 Do not require `plugins/standard-bug-fix` on 101. List it under **Skipped**.
 
@@ -77,7 +77,7 @@ Do not require `plugins/standard-bug-fix` on 101. List it under **Skipped**.
 | Linear MCP | required | Linear tools available; `get_user` / me succeeds; user is not a guest |
 | Operator Linear team | required | at least one team on `me` (public or private). If none, `blocked` with the manual team steps from `PRESENTER.md` / `stage-linear` — do not create a team |
 | Fieldnote Linear board | required for MCP issue beats | a staged Fieldnote project exists on a team the operator belongs to with the three Fieldnote titles, the nine Collections slices, the WCAG keyboard-walkthrough title (`UI changes need a WCAG 2.2 AA accessibility audit`), and the contrast-test title (`Accessibility contrast tests fail 4.5:1 on badges, muted text, and the up KPI`). Resolve the project from chat or ask the operator which project to check — never guess a name. If missing, report `blocked` and point at `stage-linear` — **do not** run `stage-linear` or guess the team |
-| Disk plugin | required for plugin beat | `plugins/standard-bug-fix/` present on disk |
+| Standard bug fix plugin | required for plugin beat | `plugins/standard-bug-fix/` and the repo-root `.cursor-plugin/marketplace.json` present |
 | Resolve-dispute plan | required for parallelize section | `.cursor/plans/resolve-dispute.md` exists |
 | `dispatch-subagents` skill | required | `.cursor/skills/dispatch-subagents/SKILL.md` exists |
 | `ledgerly-reviewer` agent | required | `.cursor/agents/ledgerly-reviewer.md` exists |

@@ -5,8 +5,8 @@ import { describe, expect, it } from "vitest";
 const root = join(process.cwd(), "plugins/standard-bug-fix");
 const read = (relative: string) => readFileSync(join(root, relative), "utf8");
 
-describe("standard-bug-fix disk plugin", () => {
-  it("is importable from disk with marketplace and plugin manifests", () => {
+describe("standard-bug-fix plugin", () => {
+  it("has plugin manifests and a root marketplace manifest for GitHub installs", () => {
     expect(existsSync(join(root, ".cursor-plugin/marketplace.json"))).toBe(true);
     expect(existsSync(join(root, ".cursor-plugin/plugin.json"))).toBe(true);
 
@@ -25,6 +25,19 @@ describe("standard-bug-fix disk plugin", () => {
     ]);
     expect(plugin.name).toBe("standard-bug-fix");
     expect(plugin.mcpServers).toBe("./mcp.json");
+
+    const repoRoot = join(process.cwd(), "..");
+    const rootMarketplace = JSON.parse(
+      readFileSync(join(repoRoot, ".cursor-plugin/marketplace.json"), "utf8"),
+    ) as { plugins: { name: string; source: string }[] };
+
+    expect(rootMarketplace.plugins).toEqual([
+      expect.objectContaining({
+        name: "standard-bug-fix",
+        source: "./ledgerly/plugins/standard-bug-fix",
+      }),
+    ]);
+    expect(existsSync(join(repoRoot, rootMarketplace.plugins[0].source, ".cursor-plugin/plugin.json"))).toBe(true);
   });
 
   it("includes Linear MCP, the standard-bug-fix skill, and the Linear writeback rule", () => {

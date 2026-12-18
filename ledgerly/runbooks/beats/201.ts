@@ -114,12 +114,12 @@ export const RUNBOOK_SECTIONS_201 = [
         example: "List the open issues from our issue tracker.",
       },
       {
-        id: "add-local-plugin",
+        id: "add-github-plugin",
         title: "Add the plugin.",
         promptType: "none",
         say: "My teammate on another application let me know that they just created a plugin for standardizing and documenting bug fixes on our issue tracker.",
         detail:
-          "Go to Customize > Plugins > Add > From Local Repository.\nFind the plugins/standard-bug-fix file directory and add it.",
+          "Go to Customize > Plugins > Add > From GitHub.\nEnter https://github.com/xai-org/customer-education-workshops and add the standard-bug-fix plugin.",
       },
       {
         id: "check-plugin",

@@ -1,0 +1,17 @@
+{
+  "name": "customer-education-workshops",
+  "owner": {
+    "name": "Fieldnote Workspace",
+    "email": "avery.quinn@fieldnote.example"
+  },
+  "metadata": {
+    "description": "Plugins from the customer-education-workshops monorepo. Add this repository from GitHub to install them."
+  },
+  "plugins": [
+    {
+      "name": "standard-bug-fix",
+      "source": "./ledgerly/plugins/standard-bug-fix",
+      "description": "Skills, rules, and Linear MCP for a standard bug-fix writeback (Ledgerly 201 track)."
+    }
+  ]
+}

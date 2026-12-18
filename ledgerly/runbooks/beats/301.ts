@@ -6,6 +6,13 @@ export const RUNBOOK_SECTIONS_301 = [
     title: "How do you orchestrate agents?",
     beats: [
       {
+        id: "stage-linear",
+        title: "Stage the Linear team with a project and issues.",
+        promptType: "adaptable",
+        detail: "Sign into Linear and open your private team.",
+        example: "/stage-linear {{ link to private team }}",
+      },
+      {
         id: "optional-cloud-command-center",
         title: "Plan the command center on a Cloud Agent.",
         optional: { feature: "Cloud Agents" },

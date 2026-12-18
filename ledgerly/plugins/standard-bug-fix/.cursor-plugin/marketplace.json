@@ -5,7 +5,7 @@
     "email": "avery.quinn@fieldnote.example"
   },
   "metadata": {
-    "description": "Disk-importable 201-track plugin: standard-bug-fix skill, rule, and Linear MCP.",
+    "description": "201-track plugin: standard-bug-fix skill, rule, and Linear MCP.",
     "version": "1.0.0"
   },
   "plugins": [

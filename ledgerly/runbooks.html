@@ -484,11 +484,11 @@ Let&#39;s create a skill for it so the agent can do less work.</p>
             <pre>List the open issues from our issue tracker.</pre>
           </div>
         </article>
-        <article class="beat" data-beat="add-local-plugin">
+        <article class="beat" data-beat="add-github-plugin">
           <h4>Add the plugin.</h4>
           <p class="say">My teammate on another application let me know that they just created a plugin for standardizing and documenting bug fixes on our issue tracker.</p>
           <div class="do-box">
-            <ol><li>Go to Customize &gt; Plugins &gt; Add &gt; From Local Repository.</li><li>Find the plugins/standard-bug-fix file directory and add it.</li></ol>
+            <ol><li>Go to Customize &gt; Plugins &gt; Add &gt; From GitHub.</li><li>Enter https://github.com/xai-org/customer-education-workshops and add the standard-bug-fix plugin.</li></ol>
           </div>
         </article>
         <article class="beat" data-beat="check-plugin">
@@ -614,6 +614,19 @@ Let&#39;s create a skill for it so the agent can do less work.</p>
       <section id="301-orchestrate-agents">
         <h3>How do you orchestrate agents?</h3>
         <div class="beats">
+        <article class="beat" data-beat="stage-linear">
+          <h4>Stage the Linear team with a project and issues.</h4>
+          <div class="do-box">
+            <ul><li>Sign into Linear and open your private team.</li></ul>
+          </div>
+          <div class="paste">
+            <div class="paste-head">
+              <span>Paste in Grok Build</span>
+              <button type="button" class="copy">Copy</button>
+            </div>
+            <pre>/stage-linear {{ link to private team }}</pre>
+          </div>
+        </article>
         <article class="beat" data-beat="optional-cloud-command-center" data-feature="Cloud Agents">
           <h4>Plan the command center on a Cloud Agent.</h4>
           <p class="say">This plan runs on a remote machine, so it keeps going while I do the keyboard walkthrough locally.</p>

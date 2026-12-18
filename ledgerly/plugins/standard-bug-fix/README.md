@@ -1,6 +1,8 @@
 # Standard bug fix (201 track)
 
-Add from the local repository: **Customize → Plugins → Add → From Local Repository**, then choose this directory (`plugins/standard-bug-fix`).
+Add from GitHub: **Customize → Plugins → Add → From GitHub**, then enter `https://github.com/xai-org/customer-education-workshops`. The repo root has a `.cursor-plugin/marketplace.json` that points at this directory.
+
+Fallback if GitHub installs are not allowed in your environment: prompt `Use the skills in plugins/standard-bug-fix`.
 
 Ships:
 
